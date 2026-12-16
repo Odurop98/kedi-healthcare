@@ -1,0 +1,8 @@
+# PostgreSQL for your own computer: docker compose up -d
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: kedi }
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["kedi-data:/var/lib/postgresql/data"]
+volumes: { kedi-data: {} }

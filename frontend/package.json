@@ -1,0 +1,15 @@
+{
+  "name": "kedi-healthcare-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "KEDI Healthcare Ghana website. No dependencies: the build uses only Node.js.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build.js",
+    "serve": "node serve.js",
+    "dev": "node build.js && node serve.js",
+    "check": "node check.js",
+    "images": "node import-images.js"
+  }
+}

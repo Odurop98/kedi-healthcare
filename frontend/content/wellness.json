@@ -1,0 +1,9 @@
+{
+  "introduction": "The wellness services at Kayibue help you look after yourself before small concerns become big ones.",
+  "items": [
+    { "icon": "activity", "title": "Free health screening", "text": "Every Saturday from 8:00 AM to 4:00 PM at the hospital. Call first to check what is included." },
+    { "icon": "hand-heart", "title": "Massage therapy", "text": "Ask the hospital team about sessions and bookings." },
+    { "icon": "message-circle", "title": "Counselling", "text": "A private conversation with the hospital's counselling service." },
+    { "icon": "stethoscope", "title": "Consultation before supplements", "text": "If you have a medical condition or take medicine, speak to a professional before you choose a product." }
+  ]
+}

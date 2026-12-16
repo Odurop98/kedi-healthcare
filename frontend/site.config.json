@@ -1,0 +1,7 @@
+{
+  "siteUrl": "http://localhost:8080",
+  "apiUrl": "",
+  "customDomain": "",
+  "repository": "YOUR-GITHUB-NAME/kedi-healthcare",
+  "branch": "main"
+}

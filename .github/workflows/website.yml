@@ -1,0 +1,32 @@
+name: Publish website
+# Runs when the website changes, every night (to pick up products changed in the dashboard), or by hand.
+on:
+  push:
+    branches: [main]
+    paths: ["frontend/**", ".github/workflows/website.yml"]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Build and check
+        working-directory: frontend
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
+          API_URL: ${{ vars.API_URL }}
+        run: npm run build && npm run check
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: frontend/dist }
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,14 @@
+{
+  "items": [
+    { "question": "How do I place an order?", "answer": "Add products to your cart, go to checkout and enter your details. You can pay online when that option shows, or choose WhatsApp and send your order to our team. You do not need an account." },
+    { "question": "How can I pay?", "answer": "The payment options open today are shown at checkout. Online payments are handled by Paystack, which accepts cards and Mobile Money. We never ask for your card number, PIN or one-time code by phone or on WhatsApp." },
+    { "question": "Where do you deliver and what does it cost?", "answer": "We deliver in Greater Accra and the other regions of Ghana. The fee for your area shows at checkout. If it is not shown, our team will agree it with you before we send your order." },
+    { "question": "Are the products genuine?", "answer": "We sell products from the KEDI Healthcare range in sealed packs. If a pack arrives open or damaged, do not use it. Contact us straight away." },
+    { "question": "What does \"Ask for price\" mean?", "answer": "The product is part of the KEDI range, but we are still confirming its price or stock in Ghana. Send us a message and we will tell you what is available today." },
+    { "question": "Can I return a product?", "answer": "Tell us quickly if you received the wrong item or a damaged pack. Our Return and Refund Policy explains what to do." },
+    { "question": "Can I take these products with my medicine?", "answer": "Ask a doctor or pharmacist first. Some herbs can change how a medicine works. Do not stop a prescribed medicine to take a supplement." },
+    { "question": "Who should not take supplements without advice?", "answer": "Pregnant women, nursing mothers, children, people with a long-term condition and anyone taking medicine should speak to a healthcare professional first. Each product page lists its own cautions." },
+    { "question": "How do I track my order?", "answer": "Open the Track order page and enter your order reference and phone number. If you have an account, your orders are also listed there." },
+    { "question": "How do I reach customer support?", "answer": "Call or message us on WhatsApp, or use the form on the Contact page. Our phone numbers are at the bottom of every page." }
+  ]
+}

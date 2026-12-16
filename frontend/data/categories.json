@@ -1,0 +1,70 @@
+{
+  "categories": [
+    {
+      "name": "Traditional Chinese and Herbal Medicine",
+      "slug": "traditional-chinese-herbal-medicine",
+      "description": "Herbal capsules made from traditional plants and mushrooms.",
+      "icon": "leaf"
+    },
+    {
+      "name": "Vitamins and Food Supplements",
+      "slug": "vitamins-food-supplements",
+      "description": "Vitamins, minerals and everyday nutrition support.",
+      "icon": "pill"
+    },
+    {
+      "name": "Healthy Drinks",
+      "slug": "healthy-drinks",
+      "description": "Herbal teas, coffee and effervescent drinks.",
+      "icon": "coffee"
+    },
+    {
+      "name": "Personal Care",
+      "slug": "personal-care",
+      "description": "Daily hygiene and oral care.",
+      "icon": "sparkles"
+    },
+    {
+      "name": "Medical Devices and Equipment",
+      "slug": "medical-devices-equipment",
+      "description": "Equipment for use at home.",
+      "icon": "activity"
+    },
+    {
+      "name": "Women's Wellness",
+      "slug": "womens-wellness",
+      "description": "Products chosen for women.",
+      "icon": "flower"
+    },
+    {
+      "name": "Men's Wellness",
+      "slug": "mens-wellness",
+      "description": "Products chosen for adult men.",
+      "icon": "user"
+    },
+    {
+      "name": "Digestive and Liver Wellness",
+      "slug": "digestive-liver-wellness",
+      "description": "For stomach comfort and regularity.",
+      "icon": "soup"
+    },
+    {
+      "name": "Heart and Cardiovascular Wellness",
+      "slug": "heart-cardiovascular-wellness",
+      "description": "For a heart-conscious lifestyle.",
+      "icon": "heart-pulse"
+    },
+    {
+      "name": "Joint and Mobility Wellness",
+      "slug": "joint-mobility-wellness",
+      "description": "For comfort and flexibility as you move.",
+      "icon": "bone"
+    },
+    {
+      "name": "Beauty and Personal Care",
+      "slug": "beauty-personal-care",
+      "description": "Beauty and self-care products.",
+      "icon": "gem"
+    }
+  ]
+}

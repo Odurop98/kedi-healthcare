@@ -1,0 +1,28 @@
+name: Database backup
+# Makes an encrypted copy of the database every night. It is off until both secrets below exist.
+# Keep this repository PRIVATE if you use it, and keep the passphrase somewhere safe: without it the copy cannot be opened.
+on:
+  schedule:
+    - cron: "41 1 * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    env:
+      BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Check that backups are set up
+        id: ready
+        run: if [ -n "$BACKUP_DATABASE_URL" ] && [ -n "$BACKUP_PASSPHRASE" ]; then echo "yes=1" >> "$GITHUB_OUTPUT"; else echo "Backups are off. See docs/DEPLOYMENT.md."; fi
+      - name: Copy and encrypt
+        if: steps.ready.outputs.yes
+        run: |
+          set -euo pipefail
+          docker run --rm -e BACKUP_DATABASE_URL postgres:16-alpine sh -c 'pg_dump "$BACKUP_DATABASE_URL" --format=custom --no-owner' \
+            | gpg --batch --symmetric --cipher-algo AES256 --passphrase-fd 3 --output kedi.dump.gpg 3<<<"$BACKUP_PASSPHRASE"
+          test "$(stat -c %s kedi.dump.gpg)" -gt 1000
+      - uses: actions/upload-artifact@v4
+        if: steps.ready.outputs.yes
+        with: { name: "kedi-backup-${{ github.run_id }}", path: kedi.dump.gpg, retention-days: 30 }

@@ -1,0 +1,82 @@
+# The build fills in the repository and the sign-in address. See docs/DEPLOYMENT.md.
+backend:
+  name: github
+  repo: {{repo}}
+  branch: {{branch}}
+  base_url: {{apiUrl}}
+  auth_endpoint: api/cms/auth
+  commit_messages: { create: "Add {{slug}}", update: "Update {{slug}}" }
+local_backend: false
+publish_mode: simple
+site_url: {{siteUrl}}
+media_folder: frontend/src/assets/images/uploads
+public_folder: /assets/images/uploads
+collections:
+  - name: pages
+    label: Pages
+    editor: { preview: false }
+    files:
+      - { name: home, label: Home page, file: frontend/content/home.json, fields: [
+          { name: headline, label: Headline }, { name: text, label: Text under the headline, widget: text },
+          { name: shelf, label: Products on the shelf (web names such as golden-six), widget: list, max: 5 },
+          { name: reasons, label: Why shop with us, widget: list, fields: [{ name: icon, label: Icon }, { name: title, label: Title }, { name: text, label: Text, widget: text }] } ] }
+      - { name: about, label: About us, file: frontend/content/about.json, fields: [
+          { name: introduction, label: Introduction, widget: text }, { name: mission, label: Mission, widget: text }, { name: vision, label: Vision, widget: text },
+          { name: quality, label: Commitment to quality, widget: text }, { name: service, label: Customer service, widget: text }, { name: philosophy, label: Wellness philosophy, widget: text } ] }
+      - { name: hospital, label: Kayibue Hospital, file: frontend/content/hospital.json, fields: [
+          { name: introduction, label: Introduction, widget: text }, { name: approach, label: Approach, widget: text }, { name: services, label: Services, widget: list } ] }
+      - { name: wellness, label: Wellness Centre, file: frontend/content/wellness.json, fields: [
+          { name: introduction, label: Introduction, widget: text }, { name: items, label: Services, widget: list, fields: [{ name: icon, label: Icon }, { name: title, label: Title }, { name: text, label: Text, widget: text }] } ] }
+      - { name: faq, label: Questions and answers, file: frontend/content/faq.json, fields: [
+          { name: items, label: Questions, widget: list, fields: [{ name: question, label: Question }, { name: answer, label: Answer, widget: text }] } ] }
+  - name: policies
+    label: Policies
+    editor: { preview: false }
+    files:
+      - { name: privacy, label: Privacy policy, file: frontend/content/policies/privacy.md, fields: [{ name: body, label: Text, widget: markdown }] }
+      - { name: terms, label: Terms and conditions, file: frontend/content/policies/terms.md, fields: [{ name: body, label: Text, widget: markdown }] }
+      - { name: delivery, label: Delivery policy, file: frontend/content/policies/delivery.md, fields: [{ name: body, label: Text, widget: markdown }] }
+      - { name: returns, label: Returns and refunds, file: frontend/content/policies/returns.md, fields: [{ name: body, label: Text, widget: markdown }] }
+      - { name: disclaimer, label: Medical disclaimer, file: frontend/content/policies/disclaimer.md, fields: [{ name: body, label: Text, widget: markdown }] }
+  - name: catalogue
+    label: Products (only before the API is live)
+    description: Once the API is running, change products in the admin dashboard instead. The website then ignores this list.
+    editor: { preview: false }
+    files:
+      - name: products
+        label: Product list
+        file: frontend/data/products.json
+        fields:
+          - name: products
+            label: Products
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: id, label: Product code }
+              - { name: name, label: Name }
+              - { name: slug, label: Web name }
+              - { name: category, label: Main category }
+              - { name: categories, label: Category web names, widget: list }
+              - { name: price, label: Price in GHS (empty means ask for price), widget: number, value_type: float, required: false }
+              - { name: oldPrice, label: Old price in GHS, widget: number, value_type: float, required: false }
+              - { name: currency, label: Currency, widget: hidden, default: GHS }
+              - { name: image, label: Picture, widget: image, required: false }
+              - { name: gallery, label: More pictures, widget: list, required: false, fields: [{ name: url, label: Picture, widget: image }, { name: alt, label: Description, required: false }] }
+              - { name: shortDescription, label: Short description }
+              - { name: description, label: Full description, widget: text }
+              - { name: packSize, label: Pack size, required: false }
+              - { name: form, label: Pack type, widget: select, options: [capsule, tea, tablet, coffee, toothpaste, pad, device, other] }
+              - { name: stockStatus, label: Stock, widget: select, options: [in_stock, low_stock, out_of_stock, price_on_request] }
+              - { name: featured, label: Featured, widget: boolean, required: false }
+              - { name: bestseller, label: Bestseller, widget: boolean, required: false }
+              - { name: newArrival, label: New arrival, widget: boolean, required: false }
+              - { name: published, label: Show on the website, widget: boolean, default: true, required: false }
+              - { name: registrationNumber, label: Registration number, required: false }
+              - { name: ingredients, label: Ingredients, widget: list, required: false }
+              - { name: specifications, label: Specifications, widget: keyvalue, required: false }
+              - { name: usage, label: How to use, widget: text, required: false }
+              - { name: cautions, label: Cautions, widget: text, required: false }
+              - { name: manufacturer, label: Manufacturer, required: false }
+              - { name: dateAdded, label: Date added }
+              - { name: sourceImage, label: Official picture address, required: false }
+              - { name: adminNotes, label: Private notes, widget: text, required: false }

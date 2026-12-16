@@ -1,0 +1,9 @@
+node_modules/
+frontend/dist/
+backend/uploads/
+.env
+.env.*
+!.env.example
+*.dump
+*.dump.gpg
+.DS_Store

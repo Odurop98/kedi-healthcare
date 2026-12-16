@@ -1,0 +1,11 @@
+{
+  "headline": "Your Wellness, Our Priority.",
+  "text": "Discover authentic KEDI Healthcare products for your everyday wellness.",
+  "shelf": ["reishi", "golden-six", "colon-cleanser-tea", "revive", "eye-beta"],
+  "reasons": [
+    { "icon": "shield-check", "title": "Genuine KEDI products", "text": "We sell products from the KEDI Healthcare range only, in sealed packs." },
+    { "icon": "stethoscope", "title": "A hospital beside you", "text": "We are affiliated with Kayibue Herbal and Alternative Hospital in Abossey Okai, Accra." },
+    { "icon": "truck", "title": "Delivery across Ghana", "text": "We deliver in Greater Accra and the other regions, or you can pick up your order." },
+    { "icon": "message-circle", "title": "Talk to a real person", "text": "Ask a question or place your whole order on WhatsApp." }
+  ]
+}
