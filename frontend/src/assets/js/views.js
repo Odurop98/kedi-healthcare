@@ -38,14 +38,17 @@ export function productDetails(p, root, catName) {
       ${shots.length ? '' : html`<p class="art-note">Illustration only. The real pack looks different.</p>`}</div>
     <div class="detail-info"><h1>${p.name}</h1>${p.packSize ? html`<p class="pack-size">${p.packSize}</p>` : ''}
       ${p.rating ? html`<p class="rating">${icon('star', root)} ${p.rating.average} from ${p.rating.count} ${p.rating.count === 1 ? 'review' : 'reviews'}</p>` : ''}
+      <p class="detail-lead">${p.shortDescription}</p>
       <div class="detail-price">${price(p)} ${stockBadge(p)}</div>
-      ${paragraphs(p.description)}
       ${p.price == null ? html`<div class="detail-buy">${action(p, root)}</div>` : buyable(p) ? html`<div class="detail-buy">${quantity(1, p.maxQuantity)}<button class="btn btn-buy btn-lg" type="button" data-add="${p.id}" data-from-qty>Add to cart</button><button class="btn btn-gold btn-lg" type="button" data-buy-now="${p.id}">Buy now</button></div>` : html`<div class="detail-buy">${action(p, root)}<button class="btn btn-ask btn-lg" type="button" data-ask="${p.id}">${icon('whatsapp', root)} Ask when it is back</button></div>`}
       <button class="link-btn" type="button" data-wish="${p.id}" aria-pressed="false">${icon('heart', root)} <span>Save to favourites</span></button>
-      <aside class="care">${icon('stethoscope', root)}<p>This is a food or herbal supplement, not a medicine. It does not cure, treat or prevent any disease. Talk to a doctor or pharmacist before you use it. <a href="${root}disclaimer.html">Read the medical disclaimer</a></p></aside></div></div>
-  <div class="detail-more">
-    ${p.usage ? html`<section><h2>How to use</h2><p>${p.usage} Always follow the label on your pack, or the advice of a healthcare professional.</p></section>` : ''}
-    ${p.cautions ? html`<section><h2>Who should take care</h2><p>${p.cautions}</p></section>` : ''}
-    ${p.ingredients?.length ? html`<section><h2>Ingredients</h2><ul class="ingredients">${p.ingredients.map((i) => html`<li>${i}</li>`)}</ul></section>` : ''}
-    <section><h2>Product information</h2><table class="specs"><tbody>${row('Product code', p.id)}${row('Pack size', p.packSize)}${row('Manufacturer', p.manufacturer)}${row('Registration number', p.registrationNumber || 'Being confirmed. Ask us before you buy.')}${specs.filter(([k]) => k !== 'Contents').map(([k, v]) => row(k, v))}${row('Categories', p.categories.map((c) => catName(c)).filter(Boolean).join(', '))}</tbody></table></section></div>`;
+      </div></div>
+  <div class="detail-tabs">
+    <div class="nav tabs-row" role="tablist">${[['overview', 'Overview'], ...(p.ingredients?.length ? [['ingredients', 'Ingredients']] : []), ...(p.usage || p.cautions ? [['use', 'How to use']] : []), ['info', 'Product information']].map(([k, l], i) => html`<button class="${i ? '' : 'active'}" id="tab-${k}" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#pane-${k}" aria-controls="pane-${k}" aria-selected="${String(!i)}">${l}</button>`)}</div>
+    <div class="tab-content">
+    <section class="tab-pane fade show active" id="pane-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"><h2 class="visually-hidden">Overview</h2>${paragraphs(p.description)}</section>
+    ${p.ingredients?.length ? html`<section class="tab-pane fade" id="pane-ingredients" role="tabpanel" aria-labelledby="tab-ingredients" tabindex="0"><h2 class="visually-hidden">Ingredients</h2><ul class="ingredients">${p.ingredients.map((i) => html`<li>${i}</li>`)}</ul></section>` : ''}
+    ${p.usage || p.cautions ? html`<section class="tab-pane fade" id="pane-use" role="tabpanel" aria-labelledby="tab-use" tabindex="0"><h2 class="visually-hidden">How to use</h2>${p.usage ? html`<p>${p.usage} Always follow the label on your pack, or the advice of a healthcare professional.</p>` : ''}${p.cautions ? html`<h3>Who should take care</h3><p>${p.cautions}</p>` : ''}</section>` : ''}
+    <section class="tab-pane fade" id="pane-info" role="tabpanel" aria-labelledby="tab-info" tabindex="0"><h2 class="visually-hidden">Product information</h2><table class="specs"><tbody>${row('Product code', p.id)}${row('Pack size', p.packSize)}${row('Manufacturer', p.manufacturer)}${row('Registration number', p.registrationNumber || 'Being confirmed. Ask us before you buy.')}${specs.filter(([k]) => k !== 'Contents').map(([k, v]) => row(k, v))}${row('Categories', p.categories.map((c) => catName(c)).filter(Boolean).join(', '))}</tbody></table></section></div>
+    <p class="fine-print">This product is a food supplement, not a medicine. It is not intended to diagnose, treat, cure or prevent any disease. Talk to a qualified healthcare professional before you use it. <a href="${root}disclaimer.html">Medical disclaimer</a></p></div>`;
 }
