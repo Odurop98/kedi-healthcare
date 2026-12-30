@@ -12,7 +12,7 @@ The shop works now, but only the business can confirm or supply these items.
 | **Qinghao** | Hidden. KEDI lists it under malaria medicine, and medicines need clearance before online sale | Dashboard, Products |
 | **FDA registration numbers** | None were published, so every product says "Being confirmed" | Copy them from the packs |
 | **Stock** | Zero for every product, so nothing can be bought until you count it | Dashboard, Inventory |
-| **WhatsApp number** | 024 480 9511, which is the WhatsApp link on kayibuehospital.com. That site's header shows a different number, 024 193 4402, that links to 024 480 9511 | Dashboard, Settings, Contact details |
+| **Phone numbers** | 024 193 4402 (main) and 024 480 9511 (second, and WhatsApp). Confirmed by the business on 30 December 2026 | Dashboard, Settings, Contact details |
 | **Delivery fees and times** | Empty. Customers read "We will confirm the fee with you" | Dashboard, Settings, Delivery |
 | **Pick up at the hospital** | Switched on and free. Switch it off if the hospital does not agree | Dashboard, Settings, Delivery |
 | **Opening hours** | Not published, so the site says "Please call us before you visit" | Dashboard, Settings, Contact details |
