@@ -75,7 +75,7 @@ const PIECES = {
   directions: () => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Kayibue Herbal and Alternative Hospital, ${contact.address}`)}`, map: () => `https://www.google.com/maps?q=${encodeURIComponent(`Kayibue Herbal and Alternative Hospital, ${contact.address}`)}&output=embed`,
 };
 const policies = Object.fromEntries(await Promise.all(['privacy', 'terms', 'delivery', 'returns', 'disclaimer'].map(async (n) => [n, markdown(await text(`content/policies/${n}.md`))])));
-const business = { '@type': 'MedicalBusiness', name: 'Kayibue Herbal and Alternative Hospital', address: { '@type': 'PostalAddress', streetAddress: 'Kaneshie Zongo Stretch, opposite St. Andrews Anglican Church', addressLocality: 'Abossey Okai, Accra', addressCountry: 'GH' }, telephone: contact.phones.map((p) => p.replace(/\s/g, '').replace(/^0/, '+233')), email: contact.email };
+const business = { '@type': 'MedicalBusiness', name: 'Kayibue Herbal and Alternative Hospital', address: { '@type': 'PostalAddress', streetAddress: 'Kaneshie Zongo Junction Stretch, opposite St. Andrews Anglican Church', addressLocality: 'Abossey Okai, Accra', addressCountry: 'GH' }, telephone: contact.phones.map((p) => p.replace(/\s/g, '').replace(/^0/, '+233')), email: contact.email };
 const LD = {
   store: () => ({ '@context': 'https://schema.org', '@type': 'OnlineStore', name: 'KEDI Healthcare Ghana', url: `${siteUrl}/`, logo: `${siteUrl}/assets/images/brand/icon.svg`, currenciesAccepted: 'GHS', areaServed: 'GH', contactPoint: { '@type': 'ContactPoint', telephone: business.telephone[0], contactType: 'customer service' } }),
   hospital: () => ({ '@context': 'https://schema.org', ...business, url: 'https://kayibuehospital.com/' }),
